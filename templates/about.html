@@ -1,0 +1,40 @@
+
+{% extends "base.html" %}
+
+{% block title %}About Us - Wooden Furniture Store{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>About WoodCraft</h1>
+        <p>Your trusted partner for premium wooden furniture</p>
+    </div>
+</section>
+
+<section class="about-content">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2>Our Story</h2>
+                <p>Founded in 1985, WoodCraft has been India's leading manufacturer of premium wooden furniture for over 35 years. What started as a small family business has grown into a trusted brand known for quality, craftsmanship, and customer satisfaction.</p>
+                
+                <p>We believe that furniture is not just about functionality, but about creating spaces that reflect your personality and lifestyle. Our team of skilled craftsmen combines traditional techniques with modern designs to create pieces that are both beautiful and durable.</p>
+                
+                <h3>Our Mission</h3>
+                <p>To provide high-quality, sustainable wooden furniture that enhances the beauty and comfort of Indian homes while supporting local artisans and promoting eco-friendly practices.</p>
+                
+                <h3>Our Values</h3>
+                <ul>
+                    <li><strong>Quality:</strong> We never compromise on the quality of materials and craftsmanship</li>
+                    <li><strong>Sustainability:</strong> We source wood from certified sustainable forests</li>
+                    <li><strong>Innovation:</strong> We continuously evolve our designs to meet modern needs</li>
+                    <li><strong>Customer Satisfaction:</strong> Your happiness is our priority</li>
+                </ul>
+            </div>
+            <div class="about-image">
+                <img src="/static/images/about-us.jpg" alt="Our Workshop" onerror="this.src='/static/images/placeholder.jpg'">
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

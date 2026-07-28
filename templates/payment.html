@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Payment - Wooden Furniture Store{% endblock %}
+
+{% block content %}
+<style>
+/* Payment Section */
+.payment-section {
+    padding: 4rem 0;
+    background: white;
+}
+
+.payment-section h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #8B4513;
+    font-size: 2rem;
+}
+
+.payment-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #f8f9fa;
+    padding: 2.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.payment-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.payment-form input, 
+.payment-form select {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.payment-form button {
+    width: 100%;
+    background: #8B4513;
+    color: white;
+    padding: 12px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.payment-form button:hover {
+    background: #A0522D;
+}
+
+/* Payment Summary Box */
+.payment-summary {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+}
+
+.payment-summary h3 {
+    color: #8B4513;
+    margin-bottom: 1rem;
+}
+
+.payment-summary p {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .payment-form {
+        padding: 2rem;
+    }
+}
+</style>
+
+<section class="payment-section">
+    <div class="container">
+        <h2>Payment Details</h2>
+
+<div class="payment-summary">
+    <h3>Order Summary</h3>
+    {% for item in cart_items %}
+        <p>{{ item['name'] }} x {{ item['quantity'] }} - ₹{{ "{:,.0f}".format(item['price'] * item['quantity']) }}</p>
+    {% endfor %}
+    <hr>
+    <p><strong>Total: ₹{{ "{:,.0f}".format(total_amount) }}</strong></p>
+</div>
+
+
+
+        <form class="payment-form" method="POST" action="{{ url_for('process_payment') }}">
+            <label for="payment_method">Select Payment Method</label>
+            <select id="payment_method" name="payment_method" required>
+                <option value="">--Choose--</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="Debit Card">Debit Card</option>
+                <option value="UPI">UPI</option>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+            </select>
+
+            <label for="card_number">Card Number</label>
+            <input type="text" id="card_number" name="card_number" placeholder="1234 5678 9012 3456">
+
+            <label for="expiry">Expiry Date</label>
+            <input type="text" id="expiry" name="expiry" placeholder="MM/YY">
+
+            <label for="cvv">CVV</label>
+            <input type="text" id="cvv" name="cvv" placeholder="123">
+
+            <button type="submit">Pay Now</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

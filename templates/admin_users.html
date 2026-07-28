@@ -1,0 +1,46 @@
+{% extends "admin_base.html" %}
+{% block title %}All Users{% endblock %}
+
+{% block content %}
+<!-- Buttons Row -->
+<div style="display:flex; gap:10px; margin-bottom:20px;">
+    <a href="{{ url_for('admin_users') }}" 
+       style="padding:8px 15px; background:#A0522D; color:white; text-decoration:none; border-radius:5px;">
+       View All Users
+    </a>
+    <a href="{{ url_for('admin_orders') }}" 
+       style="padding:8px 15px; background:#A0522D; color:white; text-decoration:none; border-radius:5px;">
+       View All Orders
+    </a>
+ <a href="{{ url_for('products') }}" style="padding:8px 15px; background:#A0522D; color:white; text-decoration:none; border-radius:5px;">
+    Orders Management
+</a>
+
+
+</div>
+
+<h1 style="text-align:center; margin-bottom:20px;">All Users</h1>
+
+<div style="display:flex; justify-content:center; margin-top:20px;">
+  <table style="border-collapse:collapse; width:80%; max-width:900px; text-align:center; box-shadow:0 4px 10px rgba(0,0,0,0.1); border-radius:8px; overflow:hidden;">
+      <thead>
+          <tr style="background-color:#A0522D; color:white;">
+              <th style="padding:10px;">ID</th>
+              <th style="padding:10px;">Username</th>
+              <th style="padding:10px;">Email</th>
+              <th style="padding:10px;">Created At</th>
+          </tr>
+      </thead>
+      <tbody>
+          {% for user in users %}
+          <tr style="background-color:{% if loop.index0 % 2 == 0 %}#fff{% else %}#f7f7f7{% endif %};">
+              <td style="padding:10px; border:1px solid #ddd;">{{ user.id }}</td>
+              <td style="padding:10px; border:1px solid #ddd;">{{ user.username }}</td>
+              <td style="padding:10px; border:1px solid #ddd;">{{ user.email }}</td>
+              <td style="padding:10px; border:1px solid #ddd;">{{ user.created_at }}</td>
+          </tr>
+          {% endfor %}
+      </tbody>
+  </table>
+</div>
+{% endblock %}

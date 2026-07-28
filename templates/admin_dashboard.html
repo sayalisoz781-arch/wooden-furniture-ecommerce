@@ -1,0 +1,50 @@
+{% extends "admin_base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block admin_content %}
+<h1>Admin Dashboard</h1>
+
+<div style="display:flex; gap:20px; flex-wrap:wrap; margin-bottom:20px;">
+    <div style="background:#eee; padding:20px; flex:1; min-width:150px;">Total Orders: {{ total_orders }}</div>
+    <div style="background:#eee; padding:20px; flex:1; min-width:150px;">Total Revenue: ₹{{ total_revenue }}</div>
+    <div style="background:#eee; padding:20px; flex:1; min-width:150px;">Total Products: {{ total_products }}</div>
+    <div style="background:#eee; padding:20px; flex:1; min-width:150px;">Total Users: {{ total_users }}</div>
+</div>
+
+<!-- Buttons for admin actions -->
+<div style="margin-bottom:20px;">
+    <a href="{{ url_for('admin_users') }}" style="padding:10px 15px; background:#A0522D; color:white; text-decoration:none; border-radius:5px; margin-right:10px;">View All Users</a>
+    <a href="{{ url_for('admin_orders') }}" style="padding:10px 15px; background:#A0522D; color:white; text-decoration:none; border-radius:5px; margin-right:10px;">View All Orders</a>
+    <a href="{{ url_for('admin_orders') }}" style="padding:10px 15px; background:#A0522D; color:white; text-decoration:none; border-radius:5px; margin-right:10px;">Orders Management</a>
+</div>
+
+
+
+<h2>Recent Orders</h2>
+<table border="1" cellspacing="0" cellpadding="8">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in recent_orders %}
+        <tr>
+            <td>{{ order.id }}</td>
+            <td>{{ order.customer_name }}</td>
+            <td>{{ order.product_name }}</td>
+            <td>{{ order.quantity }}</td>
+            <td>{{ order.total }}</td>
+            <td>{{ order.status }}</td>
+            <td>{{ order.date }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

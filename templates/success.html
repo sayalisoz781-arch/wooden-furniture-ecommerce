@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Payment Successful{% endblock %}
+
+{% block content %}
+<section class="success-section">
+    <div class="container">
+        <div class="success-message">
+            <i class="fas fa-check-circle"></i>
+            <h1>Payment Successful!</h1>
+            <p>Thank you for your purchase. Your order has been placed successfully.</p>
+            <a href="{{ url_for('index') }}" class="btn btn-primary">Back to Home</a>
+            <a href="{{ url_for('user_dashboard') }}" class="btn btn-secondary">Go to Dashboard</a>
+        </div>
+    </div>
+</section>
+
+<style>
+.success-section {
+    padding: 4rem 0;
+    background: white;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+}
+
+.success-message {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.success-message i {
+    font-size: 4rem;
+    color: #28a745;
+    margin-bottom: 2rem;
+}
+
+.success-message h1 {
+    color: #8B4513;
+    margin-bottom: 1rem;
+}
+
+.success-message p {
+    margin-bottom: 2rem;
+}
+
+.success-message a {
+    margin: 0 0.5rem;
+}
+</style>
+{% endblock %}

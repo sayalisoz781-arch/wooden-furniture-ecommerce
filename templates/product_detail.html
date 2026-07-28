@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product['name'] }} - Wooden Furniture Store{% endblock %}
+
+{% block content %}
+<section class="product-detail">
+    <div class="container">
+        <div class="product-detail-grid">
+            <div class="product-images">
+    <img 
+        src="{{ url_for('static', filename='images/' + product['image_url']) }}" 
+        alt="{{ product['name'] }}" 
+        onerror="this.src='{{ url_for('static', filename='images/placeholder.jpg') }}'">
+</div>
+
+            <div class="product-info">
+                <h1>{{ product['name'] }}</h1>
+                <p class="category">{{ product['category'] }}</p>
+                <p class="price">₹{{ "{:,.0f}".format(product['price'] or 0) }}</p>
+                <p class="description">{{ product['description'] }}</p>
+
+                <form action="{{ url_for('add_to_cart') }}" method="POST">
+                    <input type="hidden" name="product_id" value="{{ product['id'] }}">
+                    
+                    <label for="quantity">Quantity:</label>
+                    <input type="number" id="quantity" name="quantity" value="1" min="1" max="{{ product['stock'] or 1 }}">
+
+                    {% if product['colors'] %}
+                    <label for="color">Color:</label>
+                    <select name="color" id="color">
+                        {% for color in product['colors'].split(',') %}
+                        <option value="{{ color.strip() }}">{{ color.strip() }}</option>
+                        {% endfor %}
+                    </select>
+                    {% endif %}
+
+                    <button type="submit" class="btn btn-primary">Add to Cart</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

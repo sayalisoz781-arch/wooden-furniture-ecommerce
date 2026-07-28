@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}My Dashboard - Wooden Furniture Store{% endblock %}
+
+{% block content %}
+<section class="dashboard">
+    <div class="container">
+        <h1>Welcome, {{ session.username }}!</h1>
+        
+        <div class="dashboard-content">
+            <h2>My Orders</h2>
+            {% if orders %}
+            <div class="orders-list">
+                {% for order in orders %}
+                <div class="order-card">
+                    <div class="order-image">
+                        <img src="{{ order.image_url }}" alt="{{ order.product_name }}" onerror="this.src='{{ url_for('static', filename='images/placeholder.jpg') }}'">
+                    </div>
+                    <div class="order-info">
+                        <h3>{{ order.product_name }}</h3>
+                        <p><strong>Quantity:</strong> {{ order.quantity }}</p>
+                        <p><strong>Color:</strong> {{ order.color }}</p>
+                        <p><strong>Total:</strong> ₹{{ order.total_str }}</p>
+                        <p><strong>Payment:</strong> {{ order.payment_method }}</p>
+                        <p><strong>Status:</strong> <span class="status-{{ order.status }}">{{ order.status.title() }}</span></p>
+                        <p><strong>Order Date:</strong> {{ order.created_at }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p>No orders yet. <a href="{{ url_for('products') }}">Start shopping!</a></p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

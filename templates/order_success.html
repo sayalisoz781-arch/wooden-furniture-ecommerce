@@ -1,0 +1,21 @@
+
+{% extends "base.html" %}
+
+{% block title %}Order Success - Wooden Furniture Store{% endblock %}
+
+{% block content %}
+<section class="success-section">
+    <div class="container">
+        <div class="success-message">
+            <i class="fas fa-check-circle"></i>
+            <h1>Order Placed Successfully!</h1>
+            <p>Thank you for your order. We will process it shortly and keep you updated.</p>
+            
+            <div class="success-actions">
+                <a href="{{ url_for('user_dashboard') }}" class="btn btn-primary">View My Orders</a>
+                <a href="{{ url_for('products') }}" class="btn btn-secondary">Continue Shopping</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

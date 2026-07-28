@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel - 🪵 WoodCraft{% endblock %}
+
+{% block content %}
+<style>
+.admin-content {
+    padding: 30px;
+    color: black; /* text in black for readability */
+    min-height: 80vh;
+    background-color: white; /* plain white background */
+}
+
+.admin-content-inner {
+    position: relative;
+}
+</style>
+
+<div class="admin-content">
+    <div class="admin-content-inner">
+        {% block admin_content %}{% endblock %}
+    </div>
+</div>
+{% endblock %}
